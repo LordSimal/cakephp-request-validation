@@ -1,0 +1,57 @@
+{
+    "name": "lordsimal/cakephp-request-validation",
+    "description": "Validate CakePHP request data without entities or forms",
+    "type": "cakephp-plugin",
+    "keywords": [
+        "cakephp",
+        "plugin",
+        "validation",
+        "request",
+        "api"
+    ],
+    "require": {
+        "php": "^8.2",
+        "cakephp/cakephp": "^5.3"
+    },
+    "require-dev": {
+        "cakephp/cakephp-codesniffer": "^5.0",
+        "phpunit/phpunit": "^11.5.3 || ^12.1.3 || ^13.0"
+    },
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "LordSimal\\RequestValidation\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "LordSimal\\RequestValidation\\Test\\": "tests/",
+            "TestApp\\": "tests/test_app/src/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "cs-check": "phpcs --colors -p",
+        "cs-fix": "phpcbf --colors -p",
+        "phpstan": "bin/docker-exec ghcr.io/phpstan/phpstan:2-php8.4 analyse",
+        "stan": [
+            "bin/docker-exec ghcr.io/phpstan/phpstan:2-php8.4 analyse",
+            "bin/docker-exec ghcr.io/psalm/psalm:7.31.0 /composer/vendor/bin/psalm --no-cache"
+        ],
+        "stan-baseline": "bin/docker-exec ghcr.io/phpstan/phpstan:2-php8.4 --generate-baseline",
+        "psalm-baseline": "bin/docker-exec ghcr.io/psalm/psalm:7.31.0 /composer/vendor/bin/psalm --no-cache --set-baseline=psalm-baseline.xml"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "authors": [
+        {
+            "name": "Kevin Pfeifer",
+            "email": "info@pfeiferkevin.at",
+            "role": "Maintainer"
+        }
+    ]
+}

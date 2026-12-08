@@ -1,0 +1,8 @@
+parameters:
+	paths:
+		- src/
+		# Analyse the traits through the test app classes using them
+		- tests/test_app/src/
+	level: 8
+	bootstrapFiles:
+		- tests/bootstrap.php
